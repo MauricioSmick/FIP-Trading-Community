@@ -9,7 +9,7 @@ window.FIP_CONFIG = {
   // Opcional: hostname do Pull Zone do Bunny (ex.: "vz-a1b2c3d4-123.b-cdn.net").
   // Se preencher, as capas dos vídeos aparecem automaticamente.
   // Se deixar vazio, o site gera uma capa vermelha com o título.
-  pullZoneHost: "",
+  pullZoneHost: "vz-85d2bbb9-88c.b-cdn.net",
 
   // Bloqueia o botão direito do rato (dissuasão simples, não é protecção real)
   blockContextMenu: true,
