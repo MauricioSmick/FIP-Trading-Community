@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vídeos Gratuitos — Núrio</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f97316;
+      --border: #262b38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-info {
+      padding: 1.15rem 1.25rem;
+    }
+
+    .video-info h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .video-info p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+  <div class="container">
+    <header>
+      <h1>Aulas Gratuitas</h1>
+      <p>Conteúdo exclusivo de visualização online — reprodução restrita a este domínio.</p>
+    </header>
+
+    <main class="grid">
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://player.mediadelivery.net/play/839621/3201fcbb-2546-46f6-aa05-4829b750ea2a"
+            loading="lazy"
+            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+            allowfullscreen="true">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <h2>Vídeo 1 — TradingView e Configurações</h2>
+          <p>Aula introdutória com configurações essenciais.</p>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://player.mediadelivery.net/play/839621/e8bae562-7e96-47c4-8429-11a487ce3de2"
+            loading="lazy"
+            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+            allowfullscreen="true">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <h2>Vídeo 2</h2>
+          <p>Segunda aula gratuita.</p>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://player.mediadelivery.net/play/839621/8645c09e-02ba-4545-86b9-00803e94044b"
+            loading="lazy"
+            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+            allowfullscreen="true">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <h2>Vídeo 3</h2>
+          <p>Terceira aula gratuita.</p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("contextmenu", (event) => event.preventDefault());
+  </script>
+</body>
+</html>
