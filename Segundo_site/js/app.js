@@ -53,7 +53,8 @@
   };
 
   const thumbUrl = (v) => v.thumb || (CFG.pullZoneHost && v.id ? `https://${CFG.pullZoneHost}/${v.id}/thumbnail.jpg` : "");
-  const playerUrl = (v) => `https://player.mediadelivery.net/play/${CFG.libraryId}/${v.id}`;
+  // URL de "embed": funciona com a reprodução direta desligada e respeita os Domínios permitidos
+  const playerUrl = (v) => `https://iframe.mediadelivery.net/embed/${CFG.libraryId}/${v.id}?autoplay=true&preload=true`;
 
   /* ---------- Dados ---------- */
 
