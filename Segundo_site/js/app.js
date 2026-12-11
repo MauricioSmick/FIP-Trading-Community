@@ -52,6 +52,14 @@
     chevron: (dir) => `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="${dir === "left" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   };
 
+  // Carrega a imagem em segundo plano: se falhar, a capa gerada (vermelha) fica no lugar
+  function loadImage(url, onOk) {
+    const i = new Image();
+    i.onload = onOk;
+    i.onerror = () => console.warn("[FIP] A capa não carregou (verifique o pullZoneHost e os domínios permitidos no Bunny):", url);
+    i.src = url;
+  }
+
   const thumbUrl = (v) => v.thumb || (CFG.pullZoneHost && v.id ? `https://${CFG.pullZoneHost}/${v.id}/thumbnail.jpg` : "");
   // URL de "embed": funciona com a reprodução direta desligada e respeita os Domínios permitidos
   const playerUrl = (v) => `https://iframe.mediadelivery.net/embed/${CFG.libraryId}/${v.id}?autoplay=true&preload=true`;
@@ -112,10 +120,17 @@
     const n = hashNum(v.title + v.category);
     const hue = (352 + (n % 20)) % 360; // sempre família vermelha
     const poster = h("div", {
-      class: "card__poster" + (img ? "" : " card__poster--generated"),
-      style: img ? `background-image:url("${img}")` : `--c1:hsl(${hue} 75% 14%);--c2:hsl(${(hue + 6) % 360} 80% 32%)`,
+      class: "card__poster card__poster--generated",
+      style: `--c1:hsl(${hue} 75% 14%);--c2:hsl(${(hue + 6) % 360} 80% 32%)`,
     });
-    if (!img) poster.append(h("span", { class: "card__fip" }, "FIP"), h("span", { class: "card__poster-title" }, v.title));
+    poster.append(h("span", { class: "card__fip" }, "FIP"), h("span", { class: "card__poster-title" }, v.title));
+    if (img) {
+      loadImage(img, () => {
+        poster.classList.remove("card__poster--generated");
+        poster.style.backgroundImage = `url("${img}")`;
+        $$(".card__fip, .card__poster-title", poster).forEach((el) => el.remove());
+      });
+    }
     if (v.soon) poster.append(h("span", { class: "badge" }, "Em breve"));
     const play = h("div", { class: "card__play" });
     play.innerHTML = `<span>${ICON.play(22)}</span>`;
@@ -184,8 +199,13 @@
 
     heroList.forEach((v, i) => {
       const img = thumbUrl(v);
-      const bg = h("div", { class: "hero__bg" + (img ? "" : " hero__bg--generated") });
-      if (img) bg.style.backgroundImage = `url("${img}")`;
+      const bg = h("div", { class: "hero__bg hero__bg--generated" });
+      if (img) {
+        loadImage(img, () => {
+          bg.classList.remove("hero__bg--generated");
+          bg.style.backgroundImage = `url("${img}")`;
+        });
+      }
 
       const watch = h("button", { class: "btn btn--red", type: "button", onclick: () => openVideo(v.id) });
       watch.innerHTML = `${ICON.play(14)} <span>Assistir</span>`;
