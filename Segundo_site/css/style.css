@@ -98,7 +98,7 @@ a { color: inherit; text-decoration: none; }
 }
 .hero__slide.is-active { opacity: 1; visibility: visible; }
 
-.hero__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; }
+.hero__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: 70% center; }
 .hero__bg--generated {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400' preserveAspectRatio='xMaxYMid slice'%3E%3Cg stroke='%23ff1f2c' stroke-opacity='.3' stroke-width='3'%3E%3Cpath d='M470 90v200M520 60v170M570 120v190M620 70v150M670 40v140M720 20v120'/%3E%3C/g%3E%3Cg fill='%23d7191f' fill-opacity='.25'%3E%3Crect x='458' y='140' width='24' height='90'/%3E%3Crect x='508' y='90' width='24' height='80'/%3E%3Crect x='558' y='160' width='24' height='100'/%3E%3Crect x='608' y='95' width='24' height='60'/%3E%3Crect x='658' y='60' width='24' height='70'/%3E%3Crect x='708' y='40' width='24' height='60'/%3E%3C/g%3E%3Cpath d='M0 330 L120 300 L220 315 L340 230 L450 250 L560 160 L680 110 L800 60' fill='none' stroke='%23ff1f2c' stroke-opacity='.45' stroke-width='3'/%3E%3C/svg%3E") right center / cover no-repeat,
@@ -131,8 +131,8 @@ a { color: inherit; text-decoration: none; }
 .hero p { color: #e8e8e8; font-size: .95rem; max-width: 42ch; margin-bottom: 1.6rem; }
 .hero__actions { display: flex; gap: .7rem; flex-wrap: wrap; }
 
-.hero__dots { position: absolute; left: 50%; bottom: 2.3rem; transform: translateX(-50%); display: flex; gap: .55rem; z-index: 3; }
-.hero__dot { width: 34px; height: 12px; display: grid; align-items: center; }
+.hero__dots { position: absolute; left: 50%; bottom: 2.3rem; transform: translateX(-50%); display: flex; gap: .3rem; z-index: 3; max-width: 92%; }
+.hero__dot { width: clamp(14px, 2.2vw, 34px); height: 12px; display: grid; align-items: center; }
 .hero__dot::before { content: ""; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); transition: background .3s; }
 .hero__dot[aria-current="true"]::before { background: #fff; }
 
