@@ -68,7 +68,12 @@
   /* ---------- Dados ---------- */
 
   const entries = []; // todas as aulas (incluindo "em breve")
-  CATEGORIES.forEach((cat) => cat.videos.forEach((v) => entries.push({ ...v, category: cat.name })));
+  CATEGORIES.forEach((cat) =>
+    cat.videos.forEach((v) => {
+      if (!v.soon && !v.id) return; // aula sem ID: fica escondida até colar o ID em data.js
+      entries.push({ ...v, category: cat.name });
+    })
+  );
   const playlist = entries.filter((v) => !v.soon && v.id); // aulas reais
   const findVideo = (id) => playlist.find((v) => v.id === id);
 
@@ -194,12 +199,12 @@
   function renderHero() {
     const hero = $("#hero");
     hero.innerHTML = "";
-    heroList = playlist.filter((v) => v.hero);
+    heroList = playlist.filter((v) => v.banner || v.hero);
     if (!heroList.length) heroList = playlist.slice(0, 3);
     if (!heroList.length) { hero.hidden = true; return; }
 
     heroList.forEach((v, i) => {
-      const img = thumbUrl(v);
+      const img = v.banner || thumbUrl(v);
       const bg = h("div", { class: "hero__bg hero__bg--generated" });
       if (img) {
         loadImage(img, () => {
@@ -278,7 +283,7 @@
     const box = $("#pills");
     box.innerHTML = "";
     const items = [{ key: "all", label: "Todas" }].concat(
-      CATEGORIES.filter((c) => c.videos.some((v) => !v.soon)).map((c) => ({ key: c.name, label: c.name }))
+      CATEGORIES.filter((c) => c.videos.some((v) => v.id)).map((c) => ({ key: c.name, label: c.name }))
     );
     items.forEach((p) =>
       box.append(h("button", { class: "pill", type: "button", "aria-pressed": String(state.cat === p.key), onclick: () => { state.cat = p.key; renderPills(); renderCatalog(); } }, p.label))
