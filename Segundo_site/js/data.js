@@ -6,28 +6,22 @@ window.FIP_CONFIG = {
   // ID da biblioteca no Bunny Stream (o número no URL do player)
   libraryId: "839621",
 
-  // Opcional: hostname do Pull Zone do Bunny (ex.: "vz-a1b2c3d4-123.b-cdn.net").
-  // Se preencher, as capas dos vídeos aparecem automaticamente.
-  // Se deixar vazio, o site gera uma capa vermelha com o título.
+  // Hostname do Pull Zone do Bunny (miniaturas automáticas dos vídeos).
   pullZoneHost: "vz-85d2bbb9-88c.b-cdn.net",
 
-  // Endereço do servidor premium no Cloudflare Workers.
-  premiumApi: "https://fip-premium.baratacn11.workers.dev",
+  // Endereço do servidor premium (ex.: "https://fip-premium.seunome.workers.dev").
+  // Enquanto estiver vazio, a aba Premium fica escondida.
+  premiumApi: "https://fip-premium.mauriciosmick.workers.dev",
 
   // Bloqueia o botão direito do rato (dissuasão simples, não é protecção real)
   blockContextMenu: true,
 };
 
 /*
-  Cada vídeo:
-    id          -> GUID do vídeo no Bunny (a parte final do URL do player)
-    title       -> título mostrado no card
-    description -> texto curto
-    duration    -> opcional, ex.: "12 min"
-    level       -> opcional, ex.: "Iniciante"
-    thumb       -> opcional, URL de uma imagem (sobrepõe a capa automática)
-    hero        -> true para aparecer no carrossel do topo (se nenhuma tiver, usa as 3 primeiras)
-    soon        -> true para mostrar "Em breve" (sem id)
+  Estrutura esperada no GitHub dentro de Segundo_site/img/:
+    - Segundo_site/img/free/vertical/*.jpeg
+    - Segundo_site/img/free/horizontal/banner-*.jpg
+    - Segundo_site/img/premium/*.jpeg
 */
 window.FIP_CATEGORIES = [
   {
@@ -39,7 +33,8 @@ window.FIP_CATEGORIES = [
         description: "Aula introdutória com as configurações essenciais para começar a operar com clareza.",
         duration: "16 min",
         level: "Iniciante",
-        thumb: "img/aula1-tradingview.png",
+        thumb: "img/free/vertical/tradingview.jpeg",
+        banner: "img/free/horizontal/banner-tradingview.jpg",
       },
       {
         id: "e8bae562-7e96-47c4-8429-11a487ce3de2",
@@ -47,7 +42,8 @@ window.FIP_CATEGORIES = [
         description: "Segunda aula gratuita: os modelos que vamos usar nas análises.",
         duration: "14 min",
         level: "Iniciante",
-        thumb: "img/aula2-modelos.png",
+        thumb: "img/free/vertical/modelos.jpeg",
+        banner: "img/free/horizontal/banner-modelos.jpg",
       },
       {
         id: "8645c09e-02ba-4545-86b9-00803e94044b",
@@ -55,27 +51,119 @@ window.FIP_CATEGORIES = [
         description: "Terceira aula gratuita: como pensar em risco e retorno em cada operação.",
         duration: "21 min",
         level: "Iniciante",
-        thumb: "img/aula3-risco-retorno.png",
+        thumb: "img/free/vertical/risco-retorno.jpeg",
+        banner: "img/free/horizontal/banner-risco-retorno.jpg",
       },
     ],
   },
 
-  /* Exemplo de categoria futura — apague ou substitua pelos seus vídeos reais */
   {
-    name: "Em breve",
+    name: "Psicologia",
     videos: [
-      { soon: true, title: "Novas aulas a caminho", description: "Estamos a preparar mais conteúdo." },
-      { soon: true, title: "Novas aulas a caminho", description: "Estamos a preparar mais conteúdo." },
-      { soon: true, title: "Novas aulas a caminho", description: "Estamos a preparar mais conteúdo." },
+      {
+        id: "",
+        title: "Fases de um Trader",
+        description: "Aula gratuita sobre as fases por que passa um trader.",
+        duration: "14 min",
+        thumb: "img/free/vertical/fases-de-um-trader.jpeg",
+        banner: "img/free/horizontal/banner-fases-de-um-trader.jpg",
+      },
+      {
+        id: "",
+        title: "Medo do Mercado",
+        description: "Aula gratuita sobre o medo no mercado.",
+        duration: "9 min",
+        thumb: "img/free/vertical/medo-do-mercado.jpeg",
+        banner: "img/free/horizontal/banner-medo-do-mercado.jpg",
+      },
+      {
+        id: "",
+        title: "Ganância",
+        description: "Aula gratuita sobre a ganância.",
+        duration: "11 min",
+        thumb: "img/free/vertical/ganancia.jpeg",
+        banner: "img/free/horizontal/banner-ganancia.jpg",
+      },
+      {
+        id: "",
+        title: "Negociação de Vingança",
+        description: "Aula gratuita sobre negociação de vingança (revenge trading).",
+        duration: "12 min",
+        thumb: "img/free/vertical/negociacao-de-vinganca.jpeg",
+        banner: "img/free/horizontal/banner-negociacao-de-vinganca.jpg",
+      },
+    ],
+  },
+
+  {
+    name: "Análise técnica",
+    videos: [
+      {
+        id: "",
+        title: "Blocos de Ordem 2025",
+        description: "Aula gratuita sobre blocos de ordem.",
+        duration: "26 min",
+        thumb: "img/free/vertical/blocos-de-ordem-2025.jpeg",
+        banner: "img/free/horizontal/banner-blocos-de-ordem-2025.jpg",
+      },
+      {
+        id: "",
+        title: "FVG",
+        description: "Aula gratuita sobre FVG.",
+        duration: "21 min",
+        thumb: "img/free/vertical/fvg.jpeg",
+        banner: "img/free/horizontal/banner-fvg.jpg",
+      },
+      {
+        id: "",
+        title: "Pool de Liquidez",
+        description: "Aula gratuita sobre pools de liquidez.",
+        duration: "14 min",
+        thumb: "img/free/vertical/pool-de-liquidez.jpeg",
+        banner: "img/free/horizontal/banner-pool-de-liquidez.jpg",
+      },
+      {
+        id: "",
+        title: "Indicadores",
+        description: "Aula gratuita sobre indicadores.",
+        duration: "28 min",
+        thumb: "img/free/vertical/indicadores.jpeg",
+        banner: "img/free/horizontal/banner-indicadores.jpg",
+      },
+      {
+        id: "",
+        title: "Harmónicos",
+        description: "Aula gratuita sobre padrões harmónicos.",
+        duration: "11 min",
+        thumb: "img/free/vertical/harmonicos.jpeg",
+        banner: "img/free/horizontal/banner-harmonicos.jpg",
+      },
+    ],
+  },
+
+  {
+    name: "Notícias",
+    videos: [
+      {
+        id: "",
+        title: "Notícias",
+        description: "Aula gratuita sobre notícias e o seu impacto no mercado.",
+        duration: "10 min",
+        thumb: "img/free/vertical/noticias.jpeg",
+        banner: "img/free/horizontal/banner-noticias.jpg",
+      },
+      {
+        id: "",
+        title: "Operando Notícias",
+        description: "Aula gratuita sobre como operar em dias de notícias.",
+        duration: "8 min",
+        thumb: "img/free/vertical/operando-noticias.jpeg",
+        banner: "img/free/horizontal/banner-operando-noticias.jpg",
+      },
     ],
   },
 ];
 
-/*
-  Rodapé: colunas de links. Só aparecem colunas com pelo menos um link.
-  Exemplo para acrescentar uma coluna:
-    { title: "Comunidade", links: [{ label: "WhatsApp", href: "https://..." }] }
-*/
 window.FIP_FOOTER = [
   {
     title: "Navegação",
