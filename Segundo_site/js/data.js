@@ -61,7 +61,7 @@ window.FIP_CATEGORIES = [
     name: "Psicologia",
     videos: [
       {
-        id: "",
+        id: "8ca5db6e-63db-4117-92ef-74bd2b49b99e",
         title: "Fases de um Trader",
         description: "Aula gratuita sobre as fases por que passa um trader.",
         duration: "14 min",
@@ -69,7 +69,7 @@ window.FIP_CATEGORIES = [
         banner: "imagens/free/horizontal/banner-fases-de-um-trader.jpg",
       },
       {
-        id: "",
+        id: "2cdaa596-cab8-4a2d-8663-3f8532d8d096",
         title: "Medo do Mercado",
         description: "Aula gratuita sobre o medo no mercado.",
         duration: "9 min",
@@ -77,7 +77,7 @@ window.FIP_CATEGORIES = [
         banner: "imagens/free/horizontal/banner-medo-do-mercado.jpg",
       },
       {
-        id: "",
+        id: "ca5dd9d9-8a98-4672-bd1f-879106f8def7",
         title: "Ganância",
         description: "Aula gratuita sobre a ganância.",
         duration: "11 min",
@@ -85,7 +85,7 @@ window.FIP_CATEGORIES = [
         banner: "imagens/free/horizontal/banner-ganancia.jpg",
       },
       {
-        id: "",
+        id: "bf136937-aad2-44da-af0e-c31063c4aebc",
         title: "Negociação de Vingança",
         description: "Aula gratuita sobre negociação de vingança (revenge trading).",
         duration: "12 min",
@@ -99,7 +99,7 @@ window.FIP_CATEGORIES = [
     name: "Análise técnica",
     videos: [
       {
-        id: "",
+        id: "52302194-f8d5-4bb2-9af0-622168cc3cf8",
         title: "Blocos de Ordem 2025",
         description: "Aula gratuita sobre blocos de ordem.",
         duration: "26 min",
@@ -107,7 +107,7 @@ window.FIP_CATEGORIES = [
         banner: "imagens/free/horizontal/banner-blocos-de-ordem-2025.jpg",
       },
       {
-        id: "",
+        id: "9781e1b6-0bd3-40c0-ab82-02859f28f880",
         title: "FVG",
         description: "Aula gratuita sobre FVG.",
         duration: "21 min",
@@ -115,7 +115,7 @@ window.FIP_CATEGORIES = [
         banner: "imagens/free/horizontal/banner-fvg.jpg",
       },
       {
-        id: "",
+        id: "98fee99b-9c9b-4c1d-a7f7-4746ba966d97",
         title: "Pool de Liquidez",
         description: "Aula gratuita sobre pools de liquidez.",
         duration: "14 min",
@@ -123,7 +123,7 @@ window.FIP_CATEGORIES = [
         banner: "imagens/free/horizontal/banner-pool-de-liquidez.jpg",
       },
       {
-        id: "",
+        id: "08726167-0b86-4be3-b5cf-f225a3081420",
         title: "Indicadores",
         description: "Aula gratuita sobre indicadores.",
         duration: "28 min",
@@ -131,7 +131,7 @@ window.FIP_CATEGORIES = [
         banner: "imagens/free/horizontal/banner-indicadores.jpg",
       },
       {
-        id: "",
+        id: "12d867fa-c09f-4ac8-b64c-a0a86bee8c2d",
         title: "Harmónicos",
         description: "Aula gratuita sobre padrões harmónicos.",
         duration: "11 min",
@@ -145,7 +145,7 @@ window.FIP_CATEGORIES = [
     name: "Notícias",
     videos: [
       {
-        id: "",
+        id: "cf520855-4cf9-4fa3-8bed-aedb1eebdce8",
         title: "Notícias",
         description: "Aula gratuita sobre notícias e o seu impacto no mercado.",
         duration: "10 min",
@@ -153,7 +153,7 @@ window.FIP_CATEGORIES = [
         banner: "imagens/free/horizontal/banner-noticias.jpg",
       },
       {
-        id: "",
+        id: "704d5b63-855e-482a-b33e-6a8af5669a5d",
         title: "Operando Notícias",
         description: "Aula gratuita sobre como operar em dias de notícias.",
         duration: "8 min",
