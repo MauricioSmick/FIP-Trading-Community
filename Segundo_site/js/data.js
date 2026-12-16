@@ -9,7 +9,7 @@ window.FIP_CONFIG = {
   // Hostname do Pull Zone do Bunny (miniaturas automáticas dos vídeos).
   pullZoneHost: "vz-85d2bbb9-88c.b-cdn.net",
 
-  // Endereço do servidor premium (ex.: "https://fip-premium.seunome.workers.dev").
+  // Endereço do servidor premium (Cloudflare Worker).
   // Enquanto estiver vazio, a aba Premium fica escondida.
   premiumApi: "https://fip-premium.baratacn11.workers.dev",
 
