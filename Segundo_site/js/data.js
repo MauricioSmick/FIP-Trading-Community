@@ -11,7 +11,7 @@ window.FIP_CONFIG = {
 
   // Endereço do servidor premium (ex.: "https://fip-premium.seunome.workers.dev").
   // Enquanto estiver vazio, a aba Premium fica escondida.
-  premiumApi: "https://fip-premium.mauriciosmick.workers.dev",
+  premiumApi: "https://fip-premium.baratacn11.workers.dev",
 
   // Bloqueia o botão direito do rato (dissuasão simples, não é protecção real)
   blockContextMenu: true,
