@@ -236,47 +236,19 @@ a { color: inherit; text-decoration: none; }
 .search input { background: none; border: 0; outline: 0; color: #fff; font: inherit; font-size: .85rem; width: 160px; }
 .search input::placeholder { color: var(--muted); }
 
-/* ---------- Carrosséis ---------- */
-.row__viewport { position: relative; margin-inline: calc(var(--pad) * -1); }
+/* ---------- Grelha de cards (quebra para a linha de baixo) ---------- */
+.row__viewport { position: relative; }
 .row__track {
-  display: flex;
-  gap: clamp(.85rem, 1.5vw, 1.2rem);
-  overflow-x: auto;
-  padding: .4rem var(--pad) 1rem;
-  scroll-snap-type: x proximity;
-  scroll-padding-left: var(--pad);
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-.row__track::-webkit-scrollbar { display: none; }
-
-.arrow {
-  position: absolute;
-  top: 0;
-  height: calc(var(--poster-w) * 1.5 + .4rem);
-  width: clamp(36px, 4vw, 56px);
-  z-index: 5;
   display: grid;
-  place-items: center;
-  opacity: 0;
-  transition: opacity .25s;
+  grid-template-columns: repeat(auto-fill, minmax(var(--poster-w), 1fr));
+  gap: 1.6rem clamp(.85rem, 1.5vw, 1.25rem);
+  padding: .4rem 0 1rem;
 }
-.arrow--prev { left: 0;  background: linear-gradient(to right, rgba(0,0,0,.9), transparent); }
-.arrow--next { right: 0; background: linear-gradient(to left,  rgba(0,0,0,.9), transparent); }
-.row__viewport:hover .arrow:not([hidden]), .arrow:focus-visible { opacity: 1; }
-.arrow[hidden] { display: none; }
 
-/* variante com setas redondas (biblioteca) */
-.row__viewport--circle .arrow { opacity: 1; background: none; width: 40px; }
-.row__viewport--circle .arrow--prev { left: .4rem; }
-.row__viewport--circle .arrow--next { right: .4rem; }
-.row__viewport--circle .arrow i {
-  width: 26px; height: 26px; border-radius: 50%;
-  background: #666; display: grid; place-items: center;
-}
+.arrow { display: none !important; }
 
 /* ---------- Cards ---------- */
-.card { flex: 0 0 var(--poster-w); scroll-snap-align: start; }
+.card { width: 100%; }
 .card__open { display: block; width: 100%; text-align: left; position: relative; }
 
 .card__poster {
@@ -405,8 +377,6 @@ body.no-scroll { overflow: hidden; }
   .topbar__nav a, .topbar__nav button { padding: .8rem 0; text-align: left; font-size: 1rem; }
   .brand__fip { font-size: 2rem; }
   .brand__sub { font-size: 1rem; }
-  .arrow { display: none; }
-  .row__viewport--circle .arrow { display: grid; }
   .hero__slide { padding-top: 7rem; }
   .tabs { width: 100%; justify-content: space-between; }
   .search { width: 100%; border-color: var(--line); }
