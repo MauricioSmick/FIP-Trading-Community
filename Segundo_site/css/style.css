@@ -435,3 +435,153 @@ body.no-scroll { overflow: hidden; }
 .gate__form input:focus { outline: 0; border-color: var(--red); }
 .gate__error { min-height: 1.3em; color: #ff6b6b !important; font-size: .85rem !important; }
 .gate__form .btn { justify-content: center; padding-block: .75rem; }
+
+/* ==========================================================
+   MELHORIAS — design e funcionalidades novas
+   ========================================================== */
+
+::selection { background: var(--red); color: #fff; }
+* { scrollbar-color: #3a3a3a #000; scrollbar-width: thin; }
+
+/* ---------- Acessibilidade ---------- */
+.skip {
+  position: fixed; left: 1rem; top: -4rem; z-index: 200;
+  background: var(--red); color: #fff;
+  padding: .6rem 1rem; border-radius: 10px;
+  font-weight: 700; font-size: .85rem;
+  transition: top .2s;
+}
+.skip:focus { top: 1rem; }
+main:focus { outline: 0; }
+
+/* ---------- Topbar: botão de pesquisa ---------- */
+.topsearch {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  color: #fff;
+  transition: background .2s, color .2s;
+}
+.topsearch:hover { background: rgba(255,255,255,.1); color: var(--red-hot); }
+
+/* ---------- Destaque: zoom suave e barra de tempo nas bolinhas ---------- */
+.hero__bg { will-change: transform; }
+.hero__slide.is-active .hero__bg { animation: kenburns 16s ease-out both; }
+@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+.hero__dot { position: relative; }
+.hero__dot[aria-current="true"]::before { background: rgba(255,255,255,.3); }
+.hero__dot::after {
+  content: "";
+  position: absolute; left: 0; top: 50%;
+  height: 3px; margin-top: -1.5px; width: 0;
+  border-radius: 3px; background: #fff;
+}
+.hero__dot[aria-current="true"]::after { animation: dotfill var(--hero-interval, 8s) linear forwards; }
+.hero.is-paused .hero__dot[aria-current="true"]::after { animation-play-state: paused; }
+@keyframes dotfill { to { width: 100%; } }
+
+/* ---------- Títulos das secções ---------- */
+.block__title { font-size: 1.25rem; letter-spacing: -0.01em; }
+
+/* ---------- Resumo de progresso ---------- */
+.summary {
+  display: flex; align-items: center; gap: .9rem;
+  padding: 1rem 0 0;
+  font-size: .8rem; color: var(--soft);
+}
+.summary[hidden] { display: none; }
+.summary__bar { flex: 0 1 220px; height: 6px; border-radius: 6px; background: var(--chip); overflow: hidden; }
+.summary__bar i {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--red), var(--red-hot));
+  border-radius: inherit;
+  transition: width .6s var(--ease);
+}
+
+/* ---------- Cards: concluída, progresso e remover ---------- */
+.card--continue { position: relative; }
+
+.card__done {
+  position: absolute; top: .6rem; right: .6rem; z-index: 3;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--red); color: #fff;
+  display: none; place-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+.card__done.is-on { display: grid; }
+
+.card__progress {
+  position: absolute; left: .7rem; right: .7rem; bottom: .7rem; z-index: 3;
+  height: 4px; border-radius: 4px;
+  background: rgba(255,255,255,.28);
+  overflow: hidden;
+}
+.card__progress[hidden] { display: none; }
+.card__progress i { display: block; height: 100%; width: 0; background: var(--red-hot); border-radius: inherit; }
+
+.card__dismiss {
+  position: absolute; top: .55rem; right: .55rem; z-index: 4;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(0,0,0,.72); color: #fff;
+  opacity: 0;
+  transition: opacity .2s, background .2s;
+}
+.card--continue:hover .card__dismiss, .card__dismiss:focus-visible { opacity: 1; }
+.card__dismiss:hover { background: var(--red); }
+@media (hover: none) { .card__dismiss { opacity: 1; } }
+
+/* ---------- Biblioteca: "Ver todas" ---------- */
+.library-more { display: flex; justify-content: center; margin-top: .6rem; }
+.library-more[hidden] { display: none; }
+
+/* ---------- Janela do vídeo: ações e "A seguir" ---------- */
+.modal__meta { color: var(--soft); font-size: .85rem; margin: -.2rem 0 .7rem; }
+.modal__actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.modal__actions[hidden] { display: none; }
+.modal__actions .btn { padding: .6rem 1.1rem; }
+.btn[aria-pressed="true"] { background: rgba(215,25,31,.22); box-shadow: inset 0 0 0 1px var(--red); }
+
+.upnext { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.upnext[hidden] { display: none; }
+.upnext h3 {
+  font-size: .75rem; font-weight: 700; color: var(--soft);
+  text-transform: uppercase; letter-spacing: .06em;
+  margin-bottom: .8rem;
+}
+.upnext__list { display: grid; gap: .4rem; }
+.upnext__item {
+  display: flex; align-items: center; gap: .9rem;
+  text-align: left; padding: .45rem; border-radius: 12px;
+  transition: background .2s;
+}
+.upnext__item:hover { background: rgba(255,255,255,.06); }
+.upnext__thumb {
+  flex: 0 0 96px; aspect-ratio: 16 / 9; border-radius: 8px;
+  background: linear-gradient(135deg, #5a0a10, #140505) center / cover;
+}
+.upnext__text { display: grid; gap: .1rem; min-width: 0; }
+.upnext__text strong { font-size: .9rem; font-weight: 600; }
+.upnext__text small { color: var(--muted); font-size: .75rem; }
+
+/* ---------- Aviso rápido ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 1.6rem; transform: translateX(-50%); z-index: 300;
+  background: #fff; color: #000;
+  font-weight: 600; font-size: .85rem;
+  padding: .7rem 1.2rem; border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  animation: toastIn .25s var(--ease) both;
+}
+.toast[hidden] { display: none; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+@media (max-width: 860px) {
+  .topbar { gap: 1rem; }
+  .topbar .brand { flex: 1; }
+  .upnext__thumb { flex-basis: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__dot[aria-current="true"]::after { width: 100% !important; }
+}
