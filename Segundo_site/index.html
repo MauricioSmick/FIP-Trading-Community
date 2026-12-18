@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FIP Trading Community — Aulas Gratuitas</title>
   <meta name="description" content="FIP Trading Community: aulas gratuitas de trading em vídeo. Assista online, ao seu ritmo." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='46' font-family='Impact,Arial Narrow,sans-serif' font-size='40' text-anchor='middle' fill='%23e50914'%3EFIP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Pré-visualização ao partilhar o link (WhatsApp, Facebook...).
+       Se mudar o endereço do site, atualize os dois endereços abaixo. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FIP Trading Community" />
+  <meta property="og:title" content="FIP Trading Community — Aulas gratuitas de trading" />
+  <meta property="og:description" content="Aulas gratuitas de trading em vídeo: configurações, psicologia, análise técnica e notícias." />
+  <meta property="og:url" content="https://mauriciosmick.github.io/FIP-Trading-Community/Segundo_site/" />
+  <meta property="og:image" content="https://mauriciosmick.github.io/FIP-Trading-Community/Segundo_site/imagens/free/horizontal/banner-tradingview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,6 +25,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Saltar para o conteúdo</a>
 
   <!-- Barra superior -->
   <header class="topbar" id="topbar">
@@ -22,14 +35,30 @@
 
     <nav class="topbar__nav" id="nav" aria-label="Navegação principal"></nav>
 
+    <button class="topsearch" id="topsearch" type="button" aria-label="Pesquisar aulas" title="Pesquisar (tecla /)">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Destaque (carrossel) -->
     <section class="hero" id="hero" aria-label="Aulas em destaque" aria-roledescription="carrossel"></section>
+
+    <!-- Continuar assistindo (só aparece quando há aulas em andamento) -->
+    <section class="block" id="continue" aria-labelledby="continue-title" hidden>
+      <div class="block__head">
+        <h2 class="block__title" id="continue-title">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>
+          Continuar assistindo
+        </h2>
+      </div>
+      <div class="rule"></div>
+      <div class="row__viewport" id="continue-row"></div>
+    </section>
 
     <!-- Aulas: separadores + filtros por categoria -->
     <section class="block" id="catalog" aria-labelledby="catalog-title">
@@ -41,6 +70,10 @@
         <div class="tabs" id="tabs" role="tablist" aria-label="Ver aulas"></div>
       </div>
       <div class="rule"></div>
+      <div class="summary" id="summary" aria-live="polite">
+        <span class="summary__text" id="summary-text"></span>
+        <span class="summary__bar" aria-hidden="true"><i id="summary-fill"></i></span>
+      </div>
       <div class="pills" id="pills" role="group" aria-label="Filtrar por categoria"></div>
       <div class="row__viewport" id="catalog-row"></div>
       <p class="empty" id="catalog-empty" hidden></p>
@@ -63,7 +96,10 @@
         <span class="sortbar__label">Ordenar por:</span>
         <div class="sortbar__opts" id="sort" role="group" aria-label="Ordenar aulas"></div>
       </div>
-      <div class="row__viewport row__viewport--circle" id="library-row"></div>
+      <div class="row__viewport" id="library-row"></div>
+      <div class="library-more" id="library-more" hidden>
+        <button class="btn" type="button" id="library-more-btn">Ver todas as aulas</button>
+      </div>
       <p class="empty" id="library-empty" hidden>Nenhuma aula encontrada. Tente outra palavra.</p>
     </section>
 
@@ -121,14 +157,34 @@
       <div class="modal__info">
         <p class="modal__cat" id="modal-cat"></p>
         <h2 id="modal-title"></h2>
+        <p class="modal__meta" id="modal-meta"></p>
         <p id="modal-desc"></p>
+
+        <div class="modal__actions" id="modal-actions">
+          <button type="button" class="btn btn--red" id="m-list"></button>
+          <button type="button" class="btn" id="m-done" data-done-btn></button>
+          <button type="button" class="btn" id="m-share">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Partilhar</span>
+          </button>
+        </div>
+
         <div class="modal__nav">
           <button type="button" class="btn" id="prev">Aula anterior</button>
           <button type="button" class="btn" id="next">Próxima aula</button>
         </div>
+
+        <div class="upnext" id="upnext" hidden>
+          <h3>A seguir</h3>
+          <div class="upnext__list" id="upnext-list"></div>
+        </div>
       </div>
     </div>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript><p style="padding:6rem 1.5rem;text-align:center">Ative o JavaScript para ver as aulas.</p></noscript>
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
