@@ -18,6 +18,8 @@ window.FIP_CONFIG = {
 };
 
 /*
+  Campo opcional "views" em cada aula: número de visualizações (o Bunny mostra-o
+  em cada vídeo). Serve para a ordenação "Mais vistas". Sem "views", conta 0.
   Estrutura esperada no GitHub dentro de Segundo_site/imagens/:
     - Segundo_site/imagens/free/vertical/*.jpeg
     - Segundo_site/imagens/free/horizontal/banner-*.jpg
@@ -33,6 +35,7 @@ window.FIP_CATEGORIES = [
         description: "Aula introdutória com as configurações essenciais para começar a operar com clareza.",
         duration: "16 min",
         level: "Iniciante",
+        views: 7, // visualizações no Bunny (atualize de vez em quando)
         thumb: "imagens/free/vertical/tradingview.jpeg",
         banner: "imagens/free/horizontal/banner-tradingview.jpg",
       },
@@ -42,6 +45,7 @@ window.FIP_CATEGORIES = [
         description: "Segunda aula gratuita: os modelos que vamos usar nas análises.",
         duration: "14 min",
         level: "Iniciante",
+        views: 9, // visualizações no Bunny (atualize de vez em quando)
         thumb: "imagens/free/vertical/modelos.jpeg",
         banner: "imagens/free/horizontal/banner-modelos.jpg",
       },
@@ -51,6 +55,7 @@ window.FIP_CATEGORIES = [
         description: "Terceira aula gratuita: como pensar em risco e retorno em cada operação.",
         duration: "21 min",
         level: "Iniciante",
+        views: 8, // visualizações no Bunny (atualize de vez em quando)
         thumb: "imagens/free/vertical/risco-retorno.jpeg",
         banner: "imagens/free/horizontal/banner-risco-retorno.jpg",
       },
