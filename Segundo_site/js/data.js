@@ -81,7 +81,7 @@ window.FIP_CATEGORIES = [
         id: "2cdaa596-cab8-4a2d-8663-3f8532d8d096",
         title: "Medo do Mercado",
         description:
-          "O Medo no Mercado · Formação · Psicologia · Português\n\nEntre FOMO, ansiedade e o reflexo de defesa que o cérebro copia de antigas deceções, Nuno Valdir desmonta por que razão aceitar perdas planeadas como um limite diário de 20 euros é o único antídoto contra a ilusão de renda fixa. Um lembrete direto de que, sem gestão de risco, o medo dita cada clique.",
+          "O Medo no Mercado · Formação · Psicologia · Português\n\nEntre FOMO, ansiedade e o reflexo de defesa que o cérebro copia de antigas deceções, Núrio Valdir desmonta por que razão aceitar perdas planeadas como um limite diário de 20 euros é o único antídoto contra a ilusão de renda fixa. Um lembrete direto de que, sem gestão de risco, o medo dita cada clique.",
         duration: "9 min",
         thumb: "imagens/free/vertical/medo-do-mercado.jpeg",
         banner: "imagens/free/horizontal/banner-medo-do-mercado.jpg",
