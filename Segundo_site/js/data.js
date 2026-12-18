@@ -44,7 +44,7 @@ window.FIP_CATEGORIES = [
         id: "e8bae562-7e96-47c4-8429-11a487ce3de2",
         title: "Modelos",
         description:
-          "Modelos de Entrada no Gráfico · Formação · Finanças · Português\n\nNada no mercado acontece por acaso: a aula apresenta os conceitos e modelos de entrada — de supply e demand a FVG, breaker, order blocks, inside bars e IFVG — e mostra como transformá-los em caixas com cores e rótulos salvos em template. Uma base visual rápida para aplicar o mesmo padrão sem reescrever tudo a cada análise.",
+          "Modelos de Entrada no Gráfico · Formação · Finanças · Português\n\nNada no mercado acontece por acaso: a aula apresenta os conceitos e modelos de entrada de supply e demand a FVG, breaker, order blocks, inside bars e IFVG e mostra como transformá-los em caixas com cores e rótulos salvos em template. Uma base visual rápida para aplicar o mesmo padrão sem reescrever tudo a cada análise.",
         duration: "14 min",
         level: "Iniciante",
         views: 9, // visualizações no Bunny (atualize de vez em quando)
@@ -55,7 +55,7 @@ window.FIP_CATEGORIES = [
         id: "8645c09e-02ba-4545-86b9-00803e94044b",
         title: "Risco Retorno",
         description:
-          "Risco, Retorno e Gestão de Trade · Formação · Finanças · Português\n\nÀs portas do NFP, a aula desvenda como usar as ferramentas de long e short position no gráfico, calcular rácios risco/retorno e travar perdas com stop loss antes de o mercado reagir. Uma matemática simples — de 1:2 em diante — para proteger a banca e não deixar a conta entregue à sorte.",
+          "Risco, Retorno e Gestão de Trade · Formação · Finanças · Português\n\nÀs portas do NFP, a aula desvenda como usar as ferramentas de long e short position no gráfico, calcular rácios risco/retorno e travar perdas com stop loss antes de o mercado reagir. Uma matemática simples de 1:2 em diante para proteger a banca e não deixar a conta entregue à sorte.",
         duration: "21 min",
         level: "Iniciante",
         views: 8, // visualizações no Bunny (atualize de vez em quando)
@@ -72,7 +72,7 @@ window.FIP_CATEGORIES = [
         id: "8ca5db6e-63db-4117-92ef-74bd2b49b99e",
         title: "Fases de um Trader",
         description:
-          "As Fases do Trader · Formação · Psicologia · Português\n\nNo encerramento da psicologia na FIP, a euforia inicial de achar que o mercado é fácil choca de frente com a queda livre — a sequência de perdas que separa quem fica por convicção de quem entrou por moda. Uma viragem crua antes de o mapa das fases avançar.",
+          "As Fases do Trader · Formação · Psicologia · Português\n\nNo encerramento da psicologia na FIP, a euforia inicial de achar que o mercado é fácil choca de frente com a queda livre a sequência de perdas que separa quem fica por convicção de quem entrou por moda. Uma viragem crua antes de o mapa das fases avançar.",
         duration: "14 min",
         thumb: "imagens/free/vertical/fases-de-um-trader.jpeg",
         banner: "imagens/free/horizontal/banner-fases-de-um-trader.jpg",
@@ -81,7 +81,7 @@ window.FIP_CATEGORIES = [
         id: "2cdaa596-cab8-4a2d-8663-3f8532d8d096",
         title: "Medo do Mercado",
         description:
-          "O Medo no Mercado · Formação · Psicologia · Português\n\nEntre FOMO, ansiedade e o reflexo de defesa que o cérebro copia de antigas deceções, Nuno Valdir desmonta por que razão aceitar perdas planeadas — como um limite diário de 20 euros — é o único antídoto contra a ilusão de renda fixa. Um lembrete direto de que, sem gestão de risco, o medo dita cada clique.",
+          "O Medo no Mercado · Formação · Psicologia · Português\n\nEntre FOMO, ansiedade e o reflexo de defesa que o cérebro copia de antigas deceções, Nuno Valdir desmonta por que razão aceitar perdas planeadas como um limite diário de 20 euros é o único antídoto contra a ilusão de renda fixa. Um lembrete direto de que, sem gestão de risco, o medo dita cada clique.",
         duration: "9 min",
         thumb: "imagens/free/vertical/medo-do-mercado.jpeg",
         banner: "imagens/free/horizontal/banner-medo-do-mercado.jpg",
@@ -132,7 +132,7 @@ window.FIP_CATEGORIES = [
         id: "98fee99b-9c9b-4c1d-a7f7-4746ba966d97",
         title: "Pool de Liquidez",
         description:
-          "Piscinas de Liquidez e Quebra de Estrutura · Formação · Finanças · Português\n\nSobre GBP/USD em 15 minutos, a aula mergulha na caça ao dinheiro do mercado — da distinção entre liquidez de baixa e alta resistência aos equal lows que o preço acaba sempre por varrer. Entre leituras de daily bias, memória do gráfico e um esboço final em BoS, fica o lembrete de que o ruído de retalho existe para alimentar o próximo movimento.",
+          "Piscinas de Liquidez e Quebra de Estrutura · Formação · Finanças · Português\n\nSobre GBP/USD em 15 minutos, a aula mergulha na caça ao dinheiro do mercado da distinção entre liquidez de baixa e alta resistência aos equal lows que o preço acaba sempre por varrer. Entre leituras de daily bias, memória do gráfico e um esboço final em BoS, fica o lembrete de que o ruído de retalho existe para alimentar o próximo movimento.",
         duration: "14 min",
         thumb: "imagens/free/vertical/pool-de-liquidez.jpeg",
         banner: "imagens/free/horizontal/banner-pool-de-liquidez.jpg",
@@ -150,7 +150,7 @@ window.FIP_CATEGORIES = [
         id: "12d867fa-c09f-4ac8-b64c-a0a86bee8c2d",
         title: "Harmónicos",
         description:
-          "Padrões Harmónicos no Gráfico · Formação · Finanças · Português\n\nEntre login apressado no TradingView e um gráfico de XAU/USD em 15 minutos, a fase 5 introduz os padrões harmónicos — das asas de butterfly e bat à leitura de pontos de reversão e confluência. Um esboço rápido para reconhecer simetrias no preço antes de passar à aplicação prática.",
+          "Padrões Harmónicos no Gráfico · Formação · Finanças · Português\n\nEntre login apressado no TradingView e um gráfico de XAU/USD em 15 minutos, a fase 5 introduz os padrões harmónicos das asas de butterfly e bat à leitura de pontos de reversão e confluência. Um esboço rápido para reconhecer simetrias no preço antes de passar à aplicação prática.",
         duration: "11 min",
         thumb: "imagens/free/vertical/harmonicos.jpeg",
         banner: "imagens/free/horizontal/banner-harmonicos.jpg",
